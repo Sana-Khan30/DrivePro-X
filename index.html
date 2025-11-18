@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DrivePro X</title>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="shortcut icon" href="./icons8-car-logo-48.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Floating effect for hero car */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Navbar slide down on load */
+        @keyframes slideDown {
+            0% {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-down {
+            animation: slideDown 1s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white">
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({behavior: 'smooth', block: 'start'});
+                }
+            });
+        });
+    </script>
+
+    <!-- Navbar -->
+    <nav class="bg-black fixed top-0 w-full z-50 border-b border-gray-800 slide-down">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <a href="#" class="flex items-center space-x-3">
+                <img src="./icons8-car-logo-48.png" class="h-10" alt="DrivePro X Logo">
+                <span class="text-2xl font-bold text-white">DrivePro</span><span
+                    class="text-2xl font-bold text-red-500">X</span>
+            </a>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="text-gray-400 hover:text-red-500 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+            <ul id="menu"
+                class="hidden md:flex md:space-x-8 text-white font-medium md:flex-row flex-col space-y-4 md:space-y-0">
+                <li><a href="#" class="hover:text-red-500 text-red-500 transition">Home</a></li>
+                <li><a href="#about" class="hover:text-red-500 transition">About</a></li>
+                <li><a href="#popular" class="hover:text-red-500 transition">Popular</a></li>
+                <li><a href="#feature" class="hover:text-red-500 transition">Feature</a></li>
+                <li><a href="#contact" class="hover:text-red-500 transition">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('menu');
+
+        menuToggle.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        });
+    </script>
+
+    <!-- Hero Section -->
+    <section
+        class="relative flex flex-col items-center justify-center text-center min-h-screen bg-[url('./hero-bg.jpg')] bg-cover bg-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/50"></div>
+        <div class="relative z-10 px-6">
+            <h1 class="text-5xl md:text-6xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-gray-600 via-gray-400 to-red-600"
+                data-aos="fade-up" data-aos-delay="100">
+                Choose The Best Car
+            </h1>
+            <h3 class="text-3xl font-bold text-red-500 mt-4" data-aos="fade-up" data-aos-delay="200">Porsche Mission E
+            </h3>
+            <p class="text-gray-300 mt-2 text-lg" data-aos="fade-up" data-aos-delay="300">⚡ Electric Car · Future of
+                Performance</p>
+
+            <div class="my-10 perspective-1000">
+                <img src="./Porsche-Mission-E-front-end-removebg-preview (2) (1).png" alt="Porsche Mission E"
+                    class="w-5/6 md:w-2/6 rounded-3xl shadow-2xl transition-transform duration-200 transform hover:scale-105 object-center mx-auto float-animation"
+                    id="car-image">
+            </div>
+
+            <div class="flex justify-center gap-6 mt-8">
+                <button
+                    class="px-8 py-3 bg-gradient-to-r from-red-800 via-red-700 to-gray-600 rounded-full font-bold text-white shadow-lg hover:from-pink-500 hover:to-red-500 transition-all duration-500 transform hover:scale-105">
+                    Get Started
+                </button>
+                <button
+                    class="px-8 py-3 bg-gray-800 border border-gray-700 rounded-full font-semibold text-white hover:bg-gray-700 transition transform hover:scale-105">
+                    Explore
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        const car = document.getElementById('car-image');
+        const perspective = 100;
+
+        car.addEventListener('mousemove', (e) => {
+            const rect = car.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * perspective;
+            const rotateY = ((x - centerX) / centerX) * perspective;
+            car.style.transform = `rotateX(${-rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        });
+
+        car.addEventListener('mouseleave', () => {
+            car.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+        });
+    </script>
+
+    <!-- About Section -->
+    <section id="about" class="text-white body-font overflow-hidden py-20 bg-gray-900" data-aos="fade-up">
+        <div class="container px-5 mx-auto flex flex-wrap items-center justify-center lg:justify-between">
+            <img alt="interior" src="./interior.jpeg"
+                class="lg:w-1/2 w-[400px] h-[460px] object-cover object-center rounded-3xl shadow-2xl transition-transform duration-500 hover:scale-105 hover:shadow-3xl">
+                <div class="lg:w-1/2 w-full lg:pl-10 mt-6 lg:mt-0">
+                <h2 class="text-sm tracking-widest text-red-500">BRAND NAME</h2>
+                <h1 class="text-3xl font-medium text-white mb-4">The Catcher in the Rye</h1>
+                <p class="leading-relaxed text-gray-400 mb-6">Fam locavore kickstarter distillery. Mixtape chillwave
+                    tumeric sriracha taximy chia microdosing tilde DIY. XOXO fam indxgo juiceramps cornhole raw denim
+                    forage brooklyn.</p>
+                <div class="flex gap-4">
+                    <button
+                        class="px-6 py-2 bg-red-500 rounded-full font-semibold text-white shadow-lg hover:bg-red-600 transition">
+                        Learn More
+                    </button>
+                    <button
+                        class="px-6 py-2 border border-gray-700 rounded-full font-semibold text-white hover:bg-gray-700 transition">
+                        Explore
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Cars Section -->
+    <section id="popular" class="container mx-auto p-8">
+        <h2
+            class="text-3xl font-bold text-center mb-8 transition-transform duration-500 hover:scale-105 hover:text-red-500">
+            Our Popular Featured Cars
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Car 1 -->
+            <div
+                class="bg-gray-900 text-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-2">
+                <img src="https://th.bing.com/th/id/OIP.PLkLx9dP9kklDBPp2Dtf7AHaFj?w=223&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+                    alt="Ferrari" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold">Ferrari 488</h3>
+                    <p class="text-gray-400 mb-2">A high-performance car with stunning design.</p>
+                    <p class="text-2xl font-bold text-green-500">$350,000</p>
+                    <button
+                        class="mt-4 px-4 py-2 bg-red-500 rounded-full hover:bg-red-600 transition font-semibold">Learn
+                        More</button>
+                </div>
+            </div>
+            <!-- Car 2 -->
+            <div
+                class="bg-gray-900 text-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-2">
+                <img src="https://www.bing.com/th/id/OIP.hjlTSkXw4fFZkHXXPgdPwAHaEK?w=216&h=128&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=3.1&rm=2"
+                    alt="Mercedes" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold">Mercedes-Benz S-Class</h3>
+                    <p class="text-gray-400 mb-2">Elegance and comfort redefined design.</p>
+                    <p class="text-2xl font-bold text-green-500">$90,000</p>
+                    <button
+                        class="mt-4 px-4 py-2 bg-red-500 rounded-full hover:bg-red-600 transition font-semibold">Learn
+                        More</button>
+                </div>
+            </div>
+            <!-- Car 3 -->
+            <div
+                class="bg-gray-900 text-white rounded-3xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-2">
+                <img src="https://th.bing.com/th/id/OIP.MwzSTzqwlcKEoZW46rOKoAHaEO?w=309&h=180&c=7&r=0&o=7&dpr=1.5&pid=1.7&rm=3"
+                    alt="Tesla" class="w-full h-48 object-cover">
+                <div class="p-4">
+                    <h3 class="text-xl font-semibold">Tesla Model 3</h3>
+                    <p class="text-gray-400 mb-2">Sustainable and luxury driving for the future car.</p>
+                    <p class="text-2xl font-bold text-green-500">$45,000</p>
+                    <button
+                        class="mt-4 px-4 py-2 bg-red-500 rounded-full hover:bg-red-600 transition font-semibold">Learn
+                        More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Section -->
+    <section id="feature" class="py-20 bg-black text-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl font-extrabold text-center text-red-500 mb-12" data-aos="fade-up">Features of Porsche
+                Mission E</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-black/50 backdrop-blur-md border border-gray-600 hover:drop-shadow-[0px_0px_10px_gray] p-6 rounded-3xl text-center hover:scale-105 transition-transform duration-500 shadow-lg"
+                    data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-2xl font-bold mb-2">Electric Power</h3>
+                    <p class="text-gray-400">Instant torque and zero emissions.</p>
+                </div>
+                <div class="bg-black/50 backdrop-blur-md border border-gray-600 hover:drop-shadow-[0px_0px_10px_gray] p-6 rounded-3xl text-center hover:scale-105 transition-transform duration-500 shadow-lg"
+                    data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-2xl font-bold mb-2">High Speed</h3>
+                    <p class="text-gray-400">0-60 mph in under 3.5 seconds.</p>
+                </div>
+                <div class="bg-black/50 backdrop-blur-md border border-gray-600 hover:drop-shadow-[0px_0px_10px_gray] p-6 rounded-3xl text-center hover:scale-105 transition-transform duration-500 shadow-lg"
+                    data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl mb-4">🔋</div>
+                    <h3 class="text-2xl font-bold mb-2">Long Range</h3>
+                    <p class="text-gray-400">Up to 300 miles per charge.</p>
+                </div>
+                <div class="bg-black/50 backdrop-blur-md border border-gray-600 hover:drop-shadow-[0px_0px_10px_gray] p-6 rounded-3xl text-center hover:scale-105 transition-transform duration-500 shadow-lg"
+                    data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-4xl mb-4">🧠</div>
+                    <h3 class="text-2xl font-bold mb-2">Smart Tech</h3>
+                    <p class="text-gray-400">Autonomous driving and AI integration.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section  id="contact" class=" id="contact class="py-20 bg-black text-white" data-aos="fade-up">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row gap-12">
+            <!-- Info Panel -->
+            <div class="container px-5 py-24 mx-auto flex sm:flex-nowrap flex-wrap">
+                <div
+                    class="lg:w-1/2 md:w-1/2 bg-gray-300 rounded-lg sm:mr-10 p-10 flex items-end justify-start relative">
+                    <div width="100%" height="100%" class="absolute inset-0" frameborder="0" title="map"
+                        marginheight="0" marginwidth="0" scrolling="no" src="./cars.jpg">
+                        <img src="./cars.jpg" alt="">
+                    </div>
+                    <div class="bg-white relative flex flex-wrap py-6 rounded shadow-md">
+                        <div class="lg:w-1/2 px-6">
+                            <h2 class="title-font font-semibold text-black tracking-widest text-xs">ADDRESS</h2>
+                            <p class="mt-1 text-black">Photo booth tattooed prism, portland taiyaki hoodie neutra
+                                typewriter</p>
+                        </div>
+                        <div class="lg:w-1/2 px-6 mt-4 lg:mt-0">
+                            <h2 class="title-font font-semibold text-black tracking-widest text-xs">EMAIL</h2>
+                            <a class="text-red-500 leading-relaxed text-red-500">example@email.com</a>
+                            <h2 class="title-font font-semibold text-gray-900 tracking-widest text-xs mt-4 text-black">
+                                PHONE</h2>
+                            <p class="leading-relaxed text-black">123-456-7890</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Contact Form -->
+                <form
+                    class="md:w-1/2 bg-black/50 backdrop-blur-md rounded-3xl p-10 shadow-lg border border-gray-800 space-y-6 shadow-[0_0_20px_gray]"
+                    data-aos="fade-left">
+                    <h2 class="text-3xl font-bold text-center text-red-500 mb-6 ">Get in Touch</h2>
+                    <input type="text" placeholder="Your Name"
+                        class="w-full p-4 rounded-xl bg-black/30 border border-gray-700 text-white focus:outline-none focus:border-red-500">
+                    <input type="email" placeholder="Your Email"
+                        class="w-full p-4 rounded-xl bg-black/30 border border-gray-700 text-white focus:outline-none focus:border-red-500">
+                    <textarea rows="4" placeholder="Your Message"
+                        class="w-full p-4 rounded-xl bg-black/30 border border-gray-700 text-white focus:outline-none focus:border-red-500"></textarea>
+                    <button
+                        class="w-full py-3 rounded-full bg-gradient-to-r from-red-600 hover:to-red-500 from-red-400 hover:to-red-800 transition">Send
+                        Message</button>
+                </form>
+            </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class=""text-gray-400 bg-gray-900 body-font data-aos="fade-up" data-aos-delay="100">
+        <div
+            class="container px-5 py-24 mx-auto flex md:items-center lg:items-start md:flex-row md:flex-nowrap flex-wrap flex-col">
+            <div class="w-64 flex-shrink-0 md:mx-0 mx-auto text-center md:text-left">
+                <a class="flex title-font font-medium items-center md:justify-start justify-center text-white">
+
+                    <img src="./icons8-car-logo-48.png" alt="">
+                    </svg>
+                    <span class="ml-3 text-xl">DrivePro X</span>
+                </a>
+                <p class="mt-2 text-sm text-gray-500">Air plant banjo lyft occupy retro adaptogen indego</p>
+            </div>
+            <div class="flex-grow flex flex-wrap md:pl-20 -mb-10 md:mt-0 mt-10 md:text-left text-center">
+                <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+                    <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">CATEGORIES</h2>
+                    <nav class="list-none mb-10">
+                        <li>
+                            <a class="text-gray-400 hover:text-white">First Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Second Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Third Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Fourth Link</a>
+                        </li>
+                    </nav>
+                </div>
+                <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+                    <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">CATEGORIES</h2>
+                    <nav class="list-none mb-10">
+                        <li>
+                            <a class="text-gray-400 hover:text-white">First Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Second Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Third Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Fourth Link</a>
+                        </li>
+                    </nav>
+                </div>
+                <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+                    <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">CATEGORIES</h2>
+                    <nav class="list-none mb-10">
+                        <li>
+                            <a class="text-gray-400 hover:text-white">First Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Second Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Third Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Fourth Link</a>
+                        </li>
+                    </nav>
+                </div>
+                <div class="lg:w-1/4 md:w-1/2 w-full px-4">
+                    <h2 class="title-font font-medium text-white tracking-widest text-sm mb-3">CATEGORIES</h2>
+                    <nav class="list-none mb-10">
+                        <li>
+                            <a class="text-gray-400 hover:text-white">First Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Second Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Third Link</a>
+                        </li>
+                        <li>
+                            <a class="text-gray-400 hover:text-white">Fourth Link</a>
+                        </li>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <div class="bg-gray-800 bg-opacity-75">
+            <div class="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row">
+                <p class="text-gray-400 text-sm text-center sm:text-left">© 2020 Tailblocks —
+                    <a href="https://twitter.com/knyttneve" rel="noopener noreferrer" class="text-gray-500 ml-1"
+                        target="_blank">@knyttneve</a>
+                </p>
+                <span class="inline-flex sm:ml-auto sm:mt-0 mt-2 justify-center sm:justify-start">
+                    <a class="text-gray-400">
+                        <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            class="w-5 h-5" viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a class="ml-3 text-gray-400">
+                        <svg fill="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            class="w-5 h-5" viewBox="0 0 24 24">
+                            <path
+                                d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z">
+                            </path>
+                        </svg>
+                    </a>
+                    <a class="ml-3 text-gray-400">
+                        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2" class="w-5 h-5" viewBox="0 0 24 24">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"></path>
+                        </svg>
+                    </a>
+                    <a class="ml-3 text-gray-400">
+                        <svg fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="0" class="w-5 h-5" viewBox="0 0 24 24">
+                            <path stroke="none"
+                                d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z">
+                            </path>
+                            <circle cx="4" cy="4" r="2" stroke="none"></circle>
+                        </svg>
+                    </a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({once: true, easing: 'ease-in-out', duration: 1000});
+    </script>
+
+</body>
+
+</html>
